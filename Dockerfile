@@ -1,4 +1,4 @@
-ARG OPENGREP_VERSION=v1.33.1
+ARG OPENGREP_VERSION=v2.1.0
 
 # Build codacy-opengrep wrapper
 FROM golang:1.27-alpine3.24 AS builder
