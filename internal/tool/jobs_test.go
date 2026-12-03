@@ -54,7 +54,7 @@ func TestMaxMemoryForLimit(t *testing.T) {
 
 func TestOpengrepJobsDefaultIsCapped(t *testing.T) {
 	t.Setenv(jobsEnvVar, "")
-	jobs := opengrepJobs()
+	jobs := jobsForQuota(filepath.Join(t.TempDir(), "missing"))
 	assert.GreaterOrEqual(t, jobs, 1)
 	assert.LessOrEqual(t, jobs, maxDefaultJobs)
 }

@@ -36,10 +36,14 @@ const memoryLimitShare = 0.7
 // the env var if set, else the cgroup CPU quota, else the number of CPUs
 // capped at maxDefaultJobs.
 func opengrepJobs() int {
+	return jobsForQuota(cgroupV2CPUMax)
+}
+
+func jobsForQuota(path string) int {
 	if jobs, err := strconv.Atoi(os.Getenv(jobsEnvVar)); err == nil && jobs > 0 {
 		return jobs
 	}
-	if jobs, ok := cgroupJobs(cgroupV2CPUMax); ok {
+	if jobs, ok := cgroupJobs(path); ok {
 		return jobs
 	}
 	return min(runtime.NumCPU(), maxDefaultJobs)
