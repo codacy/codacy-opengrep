@@ -34,6 +34,31 @@ func TestCgroupJobs(t *testing.T) {
 	assert.False(t, ok)
 }
 
+func TestMaxMemoryForLimit(t *testing.T) {
+	write := func(content string) string {
+		p := filepath.Join(t.TempDir(), "memory.max")
+		assert.NoError(t, os.WriteFile(p, []byte(content), 0o600))
+		return p
+	}
+
+	// 7Gi, Opengrep's pod limit: capped at maxMemoryMiB
+	assert.Equal(t, maxMemoryMiB, maxMemoryForLimit(write("7516192768\n")))
+
+	// 4Gi: 70% of it
+	assert.Equal(t, 2867, maxMemoryForLimit(write("4294967296\n")))
+
+	assert.Equal(t, maxMemoryMiB, maxMemoryForLimit(write("max\n")))
+	assert.Equal(t, maxMemoryMiB, maxMemoryForLimit(write("bogus\n")))
+	assert.Equal(t, maxMemoryMiB, maxMemoryForLimit(filepath.Join(t.TempDir(), "missing")))
+}
+
+func TestOpengrepJobsDefaultIsCapped(t *testing.T) {
+	t.Setenv(jobsEnvVar, "")
+	jobs := jobsForQuota(filepath.Join(t.TempDir(), "missing"))
+	assert.GreaterOrEqual(t, jobs, 1)
+	assert.LessOrEqual(t, jobs, maxDefaultJobs)
+}
+
 func TestOpengrepJobsEnvOverride(t *testing.T) {
 	t.Setenv(jobsEnvVar, "3")
 	assert.Equal(t, 3, opengrepJobs())

@@ -123,7 +123,7 @@ func createCommandParameters(configurationFile *os.File, filesToAnalyse []string
 		"--max-target-bytes", "150000",
 		"--taint-intrafile",
 		//"--error-recovery",
-		"--max-memory", "5000",
+		"--max-memory", strconv.Itoa(opengrepMaxMemory()),
 		"-j", strconv.Itoa(opengrepJobs()),
 		//"-fast",
 		// adding pro features
