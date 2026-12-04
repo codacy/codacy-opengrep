@@ -34,9 +34,9 @@ ENV OPENGREP_VERSION=${OPENGREP_VERSION}
 
 # Download appropriate binary based on architecture
 RUN if [ "$TARGETARCH" = "arm64" ]; then \
-        curl -L -o /usr/local/bin/opengrep "https://github.com/opengrep/opengrep/releases/download/${OPENGREP_VERSION}/opengrep_manylinux_aarch64"; \
+        curl -fL -o /usr/local/bin/opengrep "https://github.com/opengrep/opengrep/releases/download/${OPENGREP_VERSION}/opengrep_linux_aarch64"; \
     else \
-        curl -L -o /usr/local/bin/opengrep "https://github.com/opengrep/opengrep/releases/download/${OPENGREP_VERSION}/opengrep_manylinux_x86"; \
+        curl -fL -o /usr/local/bin/opengrep "https://github.com/opengrep/opengrep/releases/download/${OPENGREP_VERSION}/opengrep_linux_x86"; \
     fi \
     && chmod +x /usr/local/bin/opengrep
 
