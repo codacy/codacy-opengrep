@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module name="root">
+    <module name="codacy.c.security.quantum-vulnerable-crypto" />
+    <module name="codacy.csharp.security.quantum-vulnerable-crypto" />
+    <module name="codacy.go.security.quantum-vulnerable-crypto" />
+    <module name="codacy.go.security.tls-post-quantum-key-exchange-disabled" />
+    <module name="codacy.java.security.quantum-vulnerable-crypto" />
+    <module name="codacy.javascript.security.quantum-vulnerable-crypto" />
+    <module name="codacy.kotlin.security.quantum-vulnerable-crypto" />
+    <module name="codacy.php.security.quantum-vulnerable-crypto" />
+    <module name="codacy.python.security.quantum-vulnerable-crypto" />
+    <module name="codacy.ruby.security.quantum-vulnerable-crypto" />
+    <module name="codacy.rust.security.quantum-vulnerable-crypto" />
+    <module name="codacy.swift.security.quantum-vulnerable-crypto" />
+    <module name="codacy.terraform.security.quantum-vulnerable-crypto" />
+</module>
