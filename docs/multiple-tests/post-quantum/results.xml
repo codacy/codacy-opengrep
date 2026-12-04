@@ -1,0 +1,671 @@
+<?xml version="1.0" encoding="utf-8"?>
+<checkstyle version="1.5">
+    <file name="c/quantum_vulnerable_crypto.c">
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="12"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="23"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="30"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="40"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="42"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="48"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="56"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="61"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="cpp/QuantumVulnerableCrypto.cpp">
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="11"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="14"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="20"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.c.security.quantum-vulnerable-crypto"
+            line="31"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="csharp/QuantumVulnerableCrypto.cs">
+        <error
+            source="codacy.csharp.security.quantum-vulnerable-crypto"
+            line="10"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.csharp.security.quantum-vulnerable-crypto"
+            line="17"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.csharp.security.quantum-vulnerable-crypto"
+            line="24"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.csharp.security.quantum-vulnerable-crypto"
+            line="31"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.csharp.security.quantum-vulnerable-crypto"
+            line="33"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.csharp.security.quantum-vulnerable-crypto"
+            line="40"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.csharp.security.quantum-vulnerable-crypto"
+            line="47"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="go/quantum_vulnerable_crypto.go">
+        <error
+            source="codacy.go.security.quantum-vulnerable-crypto"
+            line="23"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.go.security.quantum-vulnerable-crypto"
+            line="28"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.go.security.quantum-vulnerable-crypto"
+            line="34"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.go.security.quantum-vulnerable-crypto"
+            line="40"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.go.security.quantum-vulnerable-crypto"
+            line="46"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.go.security.quantum-vulnerable-crypto"
+            line="51"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.go.security.quantum-vulnerable-crypto"
+            line="56"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.go.security.quantum-vulnerable-crypto"
+            line="60"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.go.security.quantum-vulnerable-crypto"
+            line="67"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.go.security.quantum-vulnerable-crypto"
+            line="70"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.go.security.tls-post-quantum-key-exchange-disabled"
+            line="79"
+            message="TLS curve preferences disable the hybrid post-quantum key exchange that crypto/tls enables by default."
+            severity="warning" />
+    </file>
+    <file name="java/QuantumVulnerableCrypto.java">
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="25"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="32"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="38"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="45"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="53"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="61"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="69"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="76"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="84"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="89"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="94"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="99"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="101"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="103"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.java.security.quantum-vulnerable-crypto"
+            line="105"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="javascript/quantumVulnerableCrypto.js">
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="11"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="14"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="17"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="20"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="23"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="26"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="31"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="35"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="42"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="49"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="52"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="55"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="62"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="65"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="68"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="71"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="74"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="kotlin/QuantumVulnerableCrypto.kt">
+        <error
+            source="codacy.kotlin.security.quantum-vulnerable-crypto"
+            line="13"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.kotlin.security.quantum-vulnerable-crypto"
+            line="20"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.kotlin.security.quantum-vulnerable-crypto"
+            line="28"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.kotlin.security.quantum-vulnerable-crypto"
+            line="35"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.kotlin.security.quantum-vulnerable-crypto"
+            line="40"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.kotlin.security.quantum-vulnerable-crypto"
+            line="42"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="php/QuantumVulnerableCrypto.php">
+        <error
+            source="codacy.php.security.quantum-vulnerable-crypto"
+            line="11"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.php.security.quantum-vulnerable-crypto"
+            line="15"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.php.security.quantum-vulnerable-crypto"
+            line="18"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.php.security.quantum-vulnerable-crypto"
+            line="21"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.php.security.quantum-vulnerable-crypto"
+            line="29"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.php.security.quantum-vulnerable-crypto"
+            line="33"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.php.security.quantum-vulnerable-crypto"
+            line="36"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.php.security.quantum-vulnerable-crypto"
+            line="39"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.php.security.quantum-vulnerable-crypto"
+            line="45"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.php.security.quantum-vulnerable-crypto"
+            line="47"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="python/quantum_vulnerable_crypto.py">
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="21"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="25"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="29"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="31"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="34"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="37"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="39"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="43"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="49"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="51"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="53"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="55"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="61"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="63"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="65"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="67"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.python.security.quantum-vulnerable-crypto"
+            line="69"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="ruby/quantum_vulnerable_crypto.rb">
+        <error
+            source="codacy.ruby.security.quantum-vulnerable-crypto"
+            line="8"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.ruby.security.quantum-vulnerable-crypto"
+            line="13"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.ruby.security.quantum-vulnerable-crypto"
+            line="18"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.ruby.security.quantum-vulnerable-crypto"
+            line="23"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.ruby.security.quantum-vulnerable-crypto"
+            line="28"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.ruby.security.quantum-vulnerable-crypto"
+            line="33"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.ruby.security.quantum-vulnerable-crypto"
+            line="38"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.ruby.security.quantum-vulnerable-crypto"
+            line="40"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="rust/quantum_vulnerable_crypto.rs">
+        <error
+            source="codacy.rust.security.quantum-vulnerable-crypto"
+            line="14"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.rust.security.quantum-vulnerable-crypto"
+            line="16"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.rust.security.quantum-vulnerable-crypto"
+            line="22"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.rust.security.quantum-vulnerable-crypto"
+            line="24"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.rust.security.quantum-vulnerable-crypto"
+            line="26"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.rust.security.quantum-vulnerable-crypto"
+            line="34"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.rust.security.quantum-vulnerable-crypto"
+            line="36"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.rust.security.quantum-vulnerable-crypto"
+            line="38"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.rust.security.quantum-vulnerable-crypto"
+            line="44"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.rust.security.quantum-vulnerable-crypto"
+            line="46"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="swift/QuantumVulnerableCrypto.swift">
+        <error
+            source="codacy.swift.security.quantum-vulnerable-crypto"
+            line="8"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.swift.security.quantum-vulnerable-crypto"
+            line="14"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.swift.security.quantum-vulnerable-crypto"
+            line="16"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.swift.security.quantum-vulnerable-crypto"
+            line="22"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.swift.security.quantum-vulnerable-crypto"
+            line="28"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.swift.security.quantum-vulnerable-crypto"
+            line="38"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="terraform/main.tf">
+        <error
+            source="codacy.terraform.security.quantum-vulnerable-crypto"
+            line="3"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.terraform.security.quantum-vulnerable-crypto"
+            line="9"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.terraform.security.quantum-vulnerable-crypto"
+            line="17"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.terraform.security.quantum-vulnerable-crypto"
+            line="40"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.terraform.security.quantum-vulnerable-crypto"
+            line="58"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+    <file name="typescript/quantumVulnerableCrypto.ts">
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="5"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="12"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="17"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+        <error
+            source="codacy.javascript.security.quantum-vulnerable-crypto"
+            line="22"
+            message="Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms."
+            severity="warning" />
+    </file>
+</checkstyle>

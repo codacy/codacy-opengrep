@@ -116,6 +116,7 @@ func getCodacyRules(docsDir string) (*ParsedSemgrepRules, error) {
 		"codacy-rules-i18n.yaml",
 		"codacy-rules-ai.yaml",
 		"codacy-rules-exotic.yaml",
+		"codacy-rules-post-quantum.yaml",
 	}
 	for _, file := range customRulesFiles {
 		filePath, _ := filepath.Abs(path.Join(docsDir, file))

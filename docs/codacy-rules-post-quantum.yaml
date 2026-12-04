@@ -1,0 +1,801 @@
+# Post-quantum cryptography readiness rules.
+#
+# RSA, DSA, finite-field Diffie-Hellman and elliptic-curve cryptography (ECDSA,
+# ECDH, EdDSA, X25519/X448) are broken by Shor's algorithm on a cryptographically
+# relevant quantum computer, whatever the key size. These rules inventory the
+# places where code selects one of those algorithms, so teams can plan the
+# migration to ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).
+#
+# The first sentence of each message is what Codacy shows on the issue (see
+# GetFirstSentence in internal/docgen/parsing.go): keep it ending in a lowercase
+# word followed by a period.
+rules:
+  - id: codacy.java.security.quantum-vulnerable-crypto
+    languages:
+      - java
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+      The JDK provides ML-KEM and ML-DSA from Java 24 (JEP 496 and JEP 497) through the KEM, KeyPairGenerator
+      and Signature APIs, and Bouncy Castle provides them for older runtimes.
+    pattern-either:
+      # JCA: KeyPairGenerator.getInstance("RSA"), Signature.getInstance("SHA256withECDSA"), ...
+      - patterns:
+          - pattern: $CLASS.getInstance("$ALG", ...)
+          - metavariable-regex:
+              metavariable: $CLASS
+              regex: ^(?:java\.security\.|javax\.crypto\.)?(?:KeyPairGenerator|KeyFactory|KeyAgreement|Signature|Cipher|KEM)$
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: (?i)^(?:RSA|RSASSA-PSS|DSA|EC|ECDSA|ECDH|ECDHC|ECMQV|ECIES|DH|DHC|DHIES|DHKEM|DiffieHellman|EdDSA|Ed25519|Ed448|XDH|X25519|X448|ElGamal|SM2)(?:[/-].*|with.*)?$|^.+with(?:RSA|ECDSA|DSA|ECDDSA|DDSA|PLAIN-ECDSA|CVC-ECDSA|ECNR|SM2).*$
+      # Bouncy Castle lightweight API
+      - patterns:
+          - pattern: new $CLASS(...)
+          - metavariable-regex:
+              metavariable: $CLASS
+              regex: ^(?:[\w.]*\.)?(?:(?:RSA|DSA|DH|EC|Ed25519|Ed448|X25519|X448|ElGamal)KeyPairGenerator|(?:RSA|RSABlinded|ElGamal)Engine|(?:ECDSA|DSA|Ed25519|Ed25519ph|Ed448|Ed448ph|RSADigest|SM2|ECNR)Signer|(?:ECDH|ECDHC|ECMQV|DH|X25519|X448)(?:Basic)?Agreement)$
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+        - https://openjdk.org/jeps/496
+        - https://openjdk.org/jeps/497
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - java
+        - jca
+        - bouncycastle
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.kotlin.security.quantum-vulnerable-crypto
+    languages:
+      - kotlin
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+      The JDK provides ML-KEM and ML-DSA from Java 24 (JEP 496 and JEP 497) through the KEM, KeyPairGenerator
+      and Signature APIs, and Bouncy Castle provides them for older runtimes.
+    pattern-either:
+      - patterns:
+          - pattern: $CLASS.getInstance("$ALG", ...)
+          - metavariable-regex:
+              metavariable: $CLASS
+              regex: ^(?:java\.security\.|javax\.crypto\.)?(?:KeyPairGenerator|KeyFactory|KeyAgreement|Signature|Cipher|KEM)$
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: (?i)^(?:RSA|RSASSA-PSS|DSA|EC|ECDSA|ECDH|ECDHC|ECMQV|ECIES|DH|DHC|DHIES|DHKEM|DiffieHellman|EdDSA|Ed25519|Ed448|XDH|X25519|X448|ElGamal|SM2)(?:[/-].*|with.*)?$|^.+with(?:RSA|ECDSA|DSA|ECDDSA|DDSA|PLAIN-ECDSA|CVC-ECDSA|ECNR|SM2).*$
+      - patterns:
+          - pattern: $CLASS(...)
+          - metavariable-regex:
+              metavariable: $CLASS
+              regex: ^(?:[\w.]*\.)?(?:(?:RSA|DSA|DH|EC|Ed25519|Ed448|X25519|X448|ElGamal)KeyPairGenerator|(?:RSA|RSABlinded|ElGamal)Engine|(?:ECDSA|DSA|Ed25519|Ed25519ph|Ed448|Ed448ph|RSADigest|SM2|ECNR)Signer|(?:ECDH|ECDHC|ECMQV|DH|X25519|X448)(?:Basic)?Agreement)$
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+        - https://openjdk.org/jeps/496
+        - https://openjdk.org/jeps/497
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - kotlin
+        - jca
+        - bouncycastle
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.python.security.quantum-vulnerable-crypto
+    languages:
+      - python
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+    pattern-either:
+      # pyca/cryptography
+      - patterns:
+          - pattern: cryptography.hazmat.primitives.asymmetric.$MOD.$FN(...)
+          - metavariable-regex:
+              metavariable: $MOD
+              regex: ^(?:rsa|dsa|ec|dh)$
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:generate_private_key|generate_parameters|derive_private_key|RSAPrivateNumbers|RSAPublicNumbers|DSAParameterNumbers|DHParameterNumbers|EllipticCurvePrivateNumbers|EllipticCurvePublicNumbers|ECDSA|ECDH)$
+      - patterns:
+          - pattern: cryptography.hazmat.primitives.asymmetric.$MOD.$KEY.$FN(...)
+          - metavariable-regex:
+              metavariable: $MOD
+              regex: ^(?:ec|ed25519|ed448|x25519|x448)$
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:generate|from_private_bytes|from_public_bytes|from_encoded_point)$
+      - patterns:
+          - pattern: cryptography.hazmat.primitives.asymmetric.padding.$PAD(...)
+          - metavariable-regex:
+              metavariable: $PAD
+              regex: ^(?:OAEP|PSS|PKCS1v15)$
+      # PyCryptodome / PyCryptodomex
+      - patterns:
+          - pattern-either:
+              - pattern: Crypto.PublicKey.$ALG.$FN(...)
+              - pattern: Cryptodome.PublicKey.$ALG.$FN(...)
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^(?:RSA|DSA|ECC|ElGamal)$
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:generate|construct|import_key|importKey)$
+      - patterns:
+          - pattern-either:
+              - pattern: Crypto.Cipher.$SCHEME.new(...)
+              - pattern: Cryptodome.Cipher.$SCHEME.new(...)
+              - pattern: Crypto.Signature.$SCHEME.new(...)
+              - pattern: Cryptodome.Signature.$SCHEME.new(...)
+          - metavariable-regex:
+              metavariable: $SCHEME
+              regex: ^(?:PKCS1_OAEP|PKCS1_v1_5|pkcs1_15|pss|DSS|eddsa)$
+      - pattern: Crypto.Protocol.DH.key_agreement(...)
+      - pattern: Cryptodome.Protocol.DH.key_agreement(...)
+      # python-rsa
+      - pattern: rsa.newkeys(...)
+      - pattern: rsa.PrivateKey.load_pkcs1(...)
+      - pattern: rsa.PublicKey.load_pkcs1(...)
+      - pattern: rsa.PublicKey.load_pkcs1_openssl_pem(...)
+      # python-ecdsa
+      - patterns:
+          - pattern: ecdsa.$KEY.$FN(...)
+          - metavariable-regex:
+              metavariable: $KEY
+              regex: ^(?:SigningKey|VerifyingKey)$
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:generate|from_\w+)$
+      - pattern: ecdsa.ECDH(...)
+      # PyNaCl
+      - pattern: nacl.signing.SigningKey.generate(...)
+      - pattern: nacl.signing.SigningKey(...)
+      - pattern: nacl.signing.VerifyKey(...)
+      - pattern: nacl.public.PrivateKey.generate(...)
+      - pattern: nacl.public.Box(...)
+      - pattern: nacl.public.SealedBox(...)
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - python
+        - cryptography
+        - pycryptodome
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.javascript.security.quantum-vulnerable-crypto
+    languages:
+      - javascript
+      - typescript
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+    pattern-either:
+      # node:crypto generateKeyPair('rsa' | 'ec' | 'ed25519' | ...) and jose generateKeyPair('RS256' | 'ES256' | ...)
+      - patterns:
+          - pattern-either:
+              - pattern: $LIB.generateKeyPair("$TYPE", ...)
+              - pattern: $LIB.generateKeyPairSync("$TYPE", ...)
+              - pattern: generateKeyPair("$TYPE", ...)
+              - pattern: generateKeyPairSync("$TYPE", ...)
+          - metavariable-regex:
+              metavariable: $TYPE
+              regex: ^(?:rsa|rsa-pss|dsa|ec|dh|ed25519|ed448|x25519|x448|RS(?:256|384|512)|PS(?:256|384|512)|ES(?:256|256K|384|512)|EdDSA|Ed25519|RSA-OAEP(?:-\d+)?|RSA1_5|ECDH-ES(?:\+A\d+KW)?)$
+      # node:crypto operations that only exist for RSA, DSA, DH and EC keys
+      - patterns:
+          - pattern-either:
+              - pattern: $LIB.$FN(...)
+              - pattern: $FN(...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:publicEncrypt|privateDecrypt|privateEncrypt|publicDecrypt|createECDH|createDiffieHellman|createDiffieHellmanGroup|getDiffieHellman|diffieHellman)$
+      # node:crypto createSign/createVerify take an algorithm name; jws.createSign({...}) also supports HMAC
+      - patterns:
+          - pattern-either:
+              - pattern: $LIB.$FN(...)
+              - pattern: $FN(...)
+          - pattern-not: '$LIB.$FN({...}, ...)'
+          - pattern-not: '$FN({...}, ...)'
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:createSign|createVerify)$
+      # Web Crypto API
+      - patterns:
+          - pattern-either:
+              - pattern: '$SUBTLE.generateKey({name: "$ALG", ...}, ...)'
+              - pattern: '$SUBTLE.generateKey("$ALG", ...)'
+              - pattern: '$SUBTLE.importKey($FORMAT, $DATA, {name: "$ALG", ...}, ...)'
+              - pattern: '$SUBTLE.importKey($FORMAT, $DATA, "$ALG", ...)'
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^(?:RSA-OAEP|RSASSA-PKCS1-v1_5|RSA-PSS|ECDSA|ECDH|Ed25519|Ed448|X25519|X448)$
+      # node-forge, node-rsa and tweetnacl
+      - patterns:
+          - pattern: $FORGE.$ALG.generateKeyPair(...)
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^(?:rsa|ed25519)$
+      - pattern: new NodeRSA(...)
+      - patterns:
+          - pattern-either:
+              - pattern: $NACL.$KIND.keyPair(...)
+              - pattern: $NACL.$KIND.keyPair.$FROM(...)
+          - metavariable-regex:
+              metavariable: $KIND
+              regex: ^(?:sign|box)$
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - javascript
+        - typescript
+        - node.js
+        - webcrypto
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.go.security.quantum-vulnerable-crypto
+    languages:
+      - go
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+      Go 1.24 and later provide crypto/mlkem, and crypto/tls negotiates X25519MLKEM768 by default.
+    pattern-either:
+      - patterns:
+          - pattern: rsa.$FN(...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:GenerateKey|GenerateMultiPrimeKey|EncryptOAEP|EncryptPKCS1v15|DecryptOAEP|DecryptPKCS1v15|DecryptPKCS1v15SessionKey|SignPKCS1v15|SignPSS|VerifyPKCS1v15|VerifyPSS)$
+      - patterns:
+          - pattern: ecdsa.$FN(...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:GenerateKey|Sign|SignASN1|Verify|VerifyASN1|ParseRawPrivateKey|ParseUncompressedPublicKey)$
+      - patterns:
+          - pattern: ed25519.$FN(...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:GenerateKey|NewKeyFromSeed|Sign|Verify|VerifyWithOptions)$
+      - patterns:
+          - pattern: dsa.$FN(...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:GenerateKey|GenerateParameters|Sign|Verify)$
+      - patterns:
+          - pattern: ecdh.$CURVE()
+          - metavariable-regex:
+              metavariable: $CURVE
+              regex: ^(?:P256|P384|P521|X25519)$
+      - patterns:
+          - pattern: curve25519.$FN(...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:X25519|ScalarMult|ScalarBaseMult)$
+      - patterns:
+          - pattern: x509.$FN(...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:ParsePKCS1PrivateKey|ParsePKCS1PublicKey|ParseECPrivateKey|MarshalPKCS1PrivateKey|MarshalPKCS1PublicKey|MarshalECPrivateKey)$
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+        - https://pkg.go.dev/crypto/mlkem
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - go
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.go.security.tls-post-quantum-key-exchange-disabled
+    languages:
+      - go
+    severity: WARNING
+    message: >-
+      TLS curve preferences disable the hybrid post-quantum key exchange that crypto/tls enables by default.
+      Since Go 1.24, crypto/tls negotiates X25519MLKEM768, which protects session keys against traffic that is
+      recorded now and decrypted later by a quantum computer. An explicit CurvePreferences list without
+      X25519MLKEM768 (or SecP256r1MLKEM768 and SecP384r1MLKEM1024 from Go 1.26) falls back to classical ECDHE
+      only. Leave CurvePreferences unset, or put tls.X25519MLKEM768 first in the list.
+    patterns:
+      - pattern: '[]tls.CurveID{...}'
+      - pattern-not: '[]tls.CurveID{}'
+      - pattern-not: '[]tls.CurveID{..., tls.X25519MLKEM768, ...}'
+      - pattern-not: '[]tls.CurveID{..., tls.SecP256r1MLKEM768, ...}'
+      - pattern-not: '[]tls.CurveID{..., tls.SecP384r1MLKEM1024, ...}'
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://pkg.go.dev/crypto/tls#Config
+      description: Detects TLS configurations that remove the hybrid post-quantum key exchange from the curve preferences.
+      technology:
+        - go
+        - tls
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.csharp.security.quantum-vulnerable-crypto
+    languages:
+      - csharp
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+      .NET 10 adds the MLKem, MLDsa and SlhDsa classes to System.Security.Cryptography.
+    pattern-either:
+      - patterns:
+          - pattern: $TYPE.Create(...)
+          - metavariable-regex:
+              metavariable: $TYPE
+              regex: ^(?:System\.Security\.Cryptography\.)?(?:RSA|DSA|ECDsa|ECDiffieHellman)$
+      - patterns:
+          - pattern: new $TYPE(...)
+          - metavariable-regex:
+              metavariable: $TYPE
+              regex: ^(?:[\w.]*\.)?(?:(?:RSA|DSA|ECDsa|ECDiffieHellman)(?:CryptoServiceProvider|Cng|OpenSsl)|RsaSecurityKey|ECDsaSecurityKey)$
+      - patterns:
+          - pattern: $OBJ.$METHOD(...)
+          - metavariable-regex:
+              metavariable: $METHOD
+              regex: ^Get(?:RSA|DSA|ECDsa|ECDiffieHellman)(?:Public|Private)Key$
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+        - https://devblogs.microsoft.com/dotnet/post-quantum-cryptography-in-dotnet/
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - .net
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.ruby.security.quantum-vulnerable-crypto
+    languages:
+      - ruby
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+    pattern-either:
+      - patterns:
+          - pattern: OpenSSL::PKey::$ALG.$FN(...)
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^(?:RSA|DSA|EC|DH)$
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:new|generate)$
+      - patterns:
+          - pattern-either:
+              - pattern: OpenSSL::PKey.generate_key("$ALG", ...)
+              - pattern: OpenSSL::PKey.generate_parameters("$ALG", ...)
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: (?i)^(?:RSA|RSA-PSS|DSA|DH|DHX|EC|ED25519|ED448|X25519|X448)$
+      - pattern: Ed25519::SigningKey.generate(...)
+      - pattern: Ed25519::SigningKey.new(...)
+      - pattern: RbNaCl::SigningKey.generate(...)
+      - pattern: RbNaCl::PrivateKey.generate(...)
+      - pattern: RbNaCl::Box.new(...)
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - ruby
+        - openssl
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.php.security.quantum-vulnerable-crypto
+    languages:
+      - php
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+    pattern-either:
+      # ext/openssl (every key type it can generate is quantum-vulnerable; RSA is the default) and ext/sodium
+      - patterns:
+          - pattern: $FN(...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:openssl_pkey_new|openssl_pkey_derive|openssl_dh_compute_key|openssl_public_encrypt|openssl_private_decrypt|openssl_private_encrypt|openssl_public_decrypt|openssl_sign|openssl_verify|openssl_seal|openssl_open|sodium_crypto_(?:sign|box|kx)_(?:seed_)?keypair|sodium_crypto_sign(?:_detached|_open|_verify_detached)?|sodium_crypto_box(?:_open|_seal|_seal_open)?|sodium_crypto_kx_(?:client|server)_session_keys|sodium_crypto_scalarmult(?:_base)?)$
+      # phpseclib 3
+      - patterns:
+          - pattern: $CLASS::createKey(...)
+          - metavariable-regex:
+              metavariable: $CLASS
+              regex: (?:^|\\)(?:RSA|EC|DSA|DH)$
+      # phpseclib 2
+      - patterns:
+          - pattern: new $CLASS(...)
+          - metavariable-regex:
+              metavariable: $CLASS
+              regex: ^\\?(?:phpseclib\\Crypt\\)?RSA$
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - php
+        - openssl
+        - sodium
+        - phpseclib
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.rust.security.quantum-vulnerable-crypto
+    languages:
+      - rust
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+    pattern-either:
+      # RustCrypto rsa
+      - pattern: rsa::RsaPrivateKey::$FN(...)
+      - pattern: rsa::RsaPublicKey::$FN(...)
+      # ring
+      - pattern: ring::signature::RsaKeyPair::$FN(...)
+      - pattern: ring::signature::EcdsaKeyPair::$FN(...)
+      - pattern: ring::signature::Ed25519KeyPair::$FN(...)
+      - patterns:
+          - pattern: ring::agreement::$ALG
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^(?:X25519|ECDH_P256|ECDH_P384)$
+      # dalek and RustCrypto elliptic curves
+      - pattern: ed25519_dalek::SigningKey::$FN(...)
+      - pattern: ed25519_dalek::VerifyingKey::$FN(...)
+      - pattern: x25519_dalek::EphemeralSecret::$FN(...)
+      - pattern: x25519_dalek::StaticSecret::$FN(...)
+      - patterns:
+          - pattern-either:
+              - pattern: $CURVE::ecdsa::SigningKey::$FN(...)
+              - pattern: $CURVE::ecdsa::VerifyingKey::$FN(...)
+              - pattern: $CURVE::ecdh::EphemeralSecret::$FN(...)
+              - pattern: $CURVE::SecretKey::$FN(...)
+          - metavariable-regex:
+              metavariable: $CURVE
+              regex: ^(?:p256|p384|p521|k256)$
+      # rust-openssl
+      - pattern: openssl::rsa::Rsa::$FN(...)
+      - pattern: openssl::ec::EcKey::$FN(...)
+      - pattern: openssl::dsa::Dsa::$FN(...)
+      - pattern: openssl::dh::Dh::$FN(...)
+      - patterns:
+          - pattern: openssl::pkey::PKey::$FN(...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^generate_(?:ed25519|ed448|x25519|x448)$
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - rust
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.c.security.quantum-vulnerable-crypto
+    languages:
+      - c
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+      OpenSSL 3.5 and later provide ML-KEM, ML-DSA and SLH-DSA through the EVP_PKEY APIs.
+    pattern-either:
+      # OpenSSL legacy low-level API and libsodium
+      - patterns:
+          - pattern: $FN(...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:RSA_generate_key(?:_ex)?|RSA_(?:public|private)_(?:encrypt|decrypt)|RSA_sign|RSA_verify|EVP_RSA_gen|DSA_generate_key|DSA_generate_parameters(?:_ex)?|DSA_(?:do_)?sign|DSA_(?:do_)?verify|DH_generate_key|DH_generate_parameters(?:_ex)?|DH_compute_key|EC_KEY_new_by_curve_name|EC_KEY_generate_key|ECDSA_(?:do_)?sign|ECDSA_(?:do_)?verify|ECDH_compute_key|EVP_EC_gen|PEM_read_(?:bio_)?(?:RSAPrivateKey|RSAPublicKey|RSA_PUBKEY|DSAPrivateKey|DSA_PUBKEY|ECPrivateKey|EC_PUBKEY|DHparams)|d2i_(?:RSAPrivateKey|RSAPublicKey|RSA_PUBKEY|DSAPrivateKey|ECPrivateKey|EC_PUBKEY)|crypto_sign_(?:seed_)?keypair|crypto_sign(?:_detached|_open|_verify_detached)?|crypto_box_(?:seed_)?keypair|crypto_box_(?:easy|open_easy|seal|seal_open)|crypto_kx_(?:seed_)?keypair|crypto_kx_(?:client|server)_session_keys|crypto_scalarmult(?:_base)?)$
+      # OpenSSL EVP API with a classical key type
+      - patterns:
+          - pattern: EVP_PKEY_CTX_new_id($ID, ...)
+          - metavariable-regex:
+              metavariable: $ID
+              regex: ^EVP_PKEY_(?:RSA|RSA_PSS|DSA|DH|DHX|EC|SM2|ED25519|ED448|X25519|X448)$
+      - patterns:
+          - pattern-either:
+              - pattern: EVP_PKEY_CTX_new_from_name($LIBCTX, "$ALG", ...)
+              - pattern: EVP_PKEY_Q_keygen($LIBCTX, $PROPQ, "$ALG", ...)
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: (?i)^(?:RSA|RSA-PSS|RSASSA-PSS|DSA|DH|DHX|EC|SM2|ED25519|ED448|X25519|X448)$
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+        - https://openssl-library.org/post/2025-04-08-openssl-35-final-release/
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - openssl
+        - libsodium
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.swift.security.quantum-vulnerable-crypto
+    languages:
+      - swift
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+      CryptoKit provides ML-KEM and ML-DSA from iOS 26 and macOS 26.
+    pattern-either:
+      # CryptoKit
+      - patterns:
+          - pattern-either:
+              - pattern: $CURVE.$USAGE.$KEY(...)
+              - pattern: SecureEnclave.$CURVE.$USAGE.$KEY(...)
+          - metavariable-regex:
+              metavariable: $CURVE
+              regex: ^(?:P256|P384|P521|Curve25519)$
+          - metavariable-regex:
+              metavariable: $USAGE
+              regex: ^(?:Signing|KeyAgreement)$
+          - metavariable-regex:
+              metavariable: $KEY
+              regex: ^(?:PrivateKey|PublicKey)$
+      # Security framework
+      - pattern: kSecAttrKeyTypeRSA
+      - pattern: kSecAttrKeyTypeEC
+      - pattern: kSecAttrKeyTypeECSECPrimeRandom
+      - patterns:
+          - pattern: $FN($KEY, $ALG, ...)
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(?:SecKeyCreateSignature|SecKeyVerifySignature|SecKeyCreateEncryptedData|SecKeyCreateDecryptedData|SecKeyCopyKeyExchangeResult)$
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^(?:SecKeyAlgorithm)?\.(?:rsa|ecdsa|ecdh|ecies)
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://csrc.nist.gov/pubs/fips/203/final
+        - https://csrc.nist.gov/pubs/fips/204/final
+      description: Detects quantum-vulnerable public-key cryptography (RSA, DSA, DH and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - swift
+        - cryptokit
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
+
+  - id: codacy.terraform.security.quantum-vulnerable-crypto
+    languages:
+      - terraform
+    severity: WARNING
+    message: >-
+      Quantum-vulnerable public-key cryptography is used here; plan a migration to post-quantum algorithms.
+      RSA, DSA, Diffie-Hellman and elliptic-curve schemes (ECDSA, ECDH, EdDSA, X25519) can be broken by Shor's
+      algorithm on a cryptographically relevant quantum computer, whatever the key size, and data encrypted with
+      them today can be recorded now and decrypted later. NIST IR 8547 deprecates these algorithms after 2030 and
+      disallows them after 2035. Use ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) or SLH-DSA
+      (FIPS 205) for signatures, preferably in a hybrid scheme such as X25519MLKEM768 during the transition.
+      Prefer post-quantum key specs where the provider offers them, such as ML_DSA_65 in AWS KMS.
+    pattern-either:
+      # hashicorp/tls only generates RSA, ECDSA and ED25519 keys
+      - patterns:
+          - pattern-inside: |
+              resource "tls_private_key" $NAME {
+                ...
+              }
+          - pattern: algorithm = $ALG
+      - patterns:
+          - pattern-inside: |
+              resource "aws_kms_key" $NAME {
+                ...
+              }
+          - pattern: customer_master_key_spec = "$SPEC"
+          - metavariable-regex:
+              metavariable: $SPEC
+              regex: ^(?:RSA_\d+|ECC_\w+|SM2)$
+      - patterns:
+          - pattern-inside: |
+              resource "google_kms_crypto_key" $NAME {
+                ...
+              }
+          - pattern: algorithm = "$ALG"
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^(?:RSA_\w+|EC_SIGN_\w+)$
+      - patterns:
+          - pattern-inside: |
+              resource "azurerm_key_vault_key" $NAME {
+                ...
+              }
+          - pattern: key_type = "$TYPE"
+          - metavariable-regex:
+              metavariable: $TYPE
+              regex: ^(?:RSA|EC)(?:-HSM)?$
+    metadata:
+      category: security
+      subcategory:
+        - audit
+      cwe:
+        - "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      owasp:
+        - A02:2021 - Cryptographic Failures
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/final
+        - https://docs.aws.amazon.com/kms/latest/developerguide/mldsa.html
+      description: Detects infrastructure that provisions quantum-vulnerable keys (RSA and elliptic curves) that must migrate to post-quantum algorithms.
+      technology:
+        - terraform
+        - aws
+        - gcp
+        - azure
+      impact: HIGH
+      likelihood: LOW
+      confidence: HIGH
