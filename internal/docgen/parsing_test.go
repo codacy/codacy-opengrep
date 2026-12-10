@@ -92,3 +92,66 @@ func TestGetFirstSentence(t *testing.T) {
 		})
 	}
 }
+
+var cwe798 = StringArray{"CWE-798: Use of Hard-coded Credentials"}
+var scanTypeTests = []struct {
+	test_name string
+	rule      SemgrepRule
+	expected  string
+}{
+	{
+		test_name: "rule with CWE-798",
+		rule:      SemgrepRule{ID: "python.boto3.security.hardcoded-token.hardcoded-token", Metadata: SemgrepRuleMetadata{CWEs: cwe798}},
+		expected:  "Secrets",
+	},
+	{
+		test_name: "codacy rule with CWE-798",
+		rule:      SemgrepRule{ID: "codacy.java.security.hard-coded-password", Metadata: SemgrepRuleMetadata{CWEs: cwe798}},
+		expected:  "Secrets",
+	},
+	{
+		test_name: "terraform rule with CWE-798",
+		rule:      SemgrepRule{ID: "terraform.aws.security.aws-provider-static-credentials.aws-provider-static-credentials", Metadata: SemgrepRuleMetadata{CWEs: cwe798}},
+		expected:  "Secrets",
+	},
+	{
+		test_name: "listed ID without CWE-798",
+		rule:      SemgrepRule{ID: "java_password_rule-HardcodePassword", Metadata: SemgrepRuleMetadata{CWEs: StringArray{"CWE-259: Use of Hard-coded Password"}}},
+		expected:  "Secrets",
+	},
+	{
+		test_name: "listed terraform ID is Secrets, not IaC",
+		rule:      SemgrepRule{ID: "terraform.aws.security.aws-lambda-environment-credentials.aws-lambda-environment-credentials"},
+		expected:  "Secrets",
+	},
+	{
+		test_name: "listed IDs are matched exactly, not by prefix",
+		rule:      SemgrepRule{ID: "java_password_rule-HardcodePasswordExtra"},
+		expected:  "SAST",
+	},
+	{
+		test_name: "plain terraform rule",
+		rule:      SemgrepRule{ID: "terraform.aws.security.aws-secretsmanager-secret-unencrypted.aws-secretsmanager-secret-unencrypted"},
+		expected:  "IaC",
+	},
+	{
+		test_name: "github actions rule",
+		rule:      SemgrepRule{ID: "yaml.github-actions.security.run-shell-injection.run-shell-injection"},
+		expected:  "CICD",
+	},
+	{
+		test_name: "default rule",
+		rule:      SemgrepRule{ID: "python.lang.security.audit.md5-used-as-password.md5-used-as-password", Metadata: SemgrepRuleMetadata{CWEs: StringArray{"CWE-327: Use of a Broken or Risky Cryptographic Algorithm"}}},
+		expected:  "SAST",
+	},
+}
+
+func TestGetCodacyScanType(t *testing.T) {
+	for _, test := range scanTypeTests {
+		t.Run(test.test_name, func(t *testing.T) {
+			if got := getCodacyScanType(test.rule); got != test.expected {
+				t.Errorf("getCodacyScanType() = %v, expected %v", got, test.expected)
+			}
+		})
+	}
+}
