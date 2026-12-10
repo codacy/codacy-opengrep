@@ -445,6 +445,32 @@ func toCodacyCategory(r SemgrepRule) Category {
 	}
 }
 
+// Upstream rules that detect hardcoded secrets but don't declare CWE-798 in their metadata.
+// Their metadata can't be edited here, so they are matched by exact ID.
+// GitLab rules (the unprefixed IDs) are not pinned to a commit: if one is renamed upstream
+// it silently falls back to its previous scan type.
+var hardcodedSecretRuleIDs = map[string]bool{
+	"apex.lang.security.ncino.endpoints.namedcredentialsconstantmatch.named-credentials-constant-match":                 true,
+	"apex.lang.security.ncino.endpoints.namedcredentialsstringmatch.named-credentials-string-match":                     true,
+	"generic.secrets.security.detected-jwt-token.detected-jwt-token":                                                    true,
+	"generic.secrets.security.google-maps-apikeyleak.google-maps-apikeyleak":                                            true,
+	"java_password_rule-ConstantDBPassword":                                                                             true,
+	"java_password_rule-HardcodePassword":                                                                               true,
+	"kotlin_password_rule-ConstantDBPassword":                                                                           true,
+	"python.flask.security.audit.hardcoded-config.avoid_hardcoded_config_secret_key":                                    true,
+	"python.jwt.security.jwt-hardcode.jwt-python-hardcoded-secret":                                                      true,
+	"ruby.jwt.security.jwt-hardcode.ruby-jwt-hardcoded-secret":                                                          true,
+	"ruby.rails.security.brakeman.check-rails-secret-yaml.check-rails-secret-yaml":                                      true,
+	"ruby.rails.security.brakeman.check-rails-session-secret-handling.check-rails-session-secret-handling":              true,
+	"ruby.rails.security.brakeman.check-secrets.check-secrets":                                                          true,
+	"scala.jwt-scala.security.jwt-scala-hardcode.jwt-scala-hardcode":                                                    true,
+	"scala.scala-jwt.security.jwt-hardcode.scala-jwt-hardcoded-secret":                                                  true,
+	"scala_password_rule-ConstantDBPassword":                                                                            true,
+	"scala_password_rule-HardcodePassword":                                                                              true,
+	"terraform.aws.security.aws-lambda-environment-credentials.aws-lambda-environment-credentials":                      true,
+	"terraform.lang.security.rds-insecure-password-storage-in-source-code.rds-insecure-password-storage-in-source-code": true,
+}
+
 // https://github.com/codacy/codacy-plugins-api/blob/5c3c974caafffc4a0f796e60a1bbad15f398df56/codacy-plugins-api/src/main/scala/com/codacy/plugins/api/results/Pattern.scala#L73
 func getCodacyScanType(r SemgrepRule) string {
 	var infrastructureAsCodeIds = []string{
@@ -464,7 +490,8 @@ func getCodacyScanType(r SemgrepRule) string {
 	}
 
 	switch {
-	case lo.SomeBy(r.Metadata.CWEs, func(str string) bool { return strings.Contains(str, "CWE-798") }): // CWE-798: Use of Hard-coded Credentials
+	case lo.SomeBy(r.Metadata.CWEs, func(str string) bool { return strings.Contains(str, "CWE-798") }), // CWE-798: Use of Hard-coded Credentials
+		hardcodedSecretRuleIDs[r.ID]:
 		return "Secrets"
 	case lo.SomeBy(infrastructureAsCodeIds, func(prefix string) bool { return strings.HasPrefix(r.ID, prefix) }):
 		return "IaC"
