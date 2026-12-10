@@ -131,6 +131,10 @@ rules:
       - metavariable-regex:
           metavariable: "$PASSWORD"
           regex: "(?i).*(password|motdepasse|heslo|adgangskode|wachtwoord|salasana|passwort|passord|senha|geslo|clave|losenord|clave|parola|secret|pwd|(api|secret|private|access|aws|ssh|auth|session|encryption|decryption|gcp)[_-]?key).*"
+      # Only literal values are hardcoded credentials; skip function calls, variables and empty strings
+      - metavariable-regex:
+          metavariable: "$...VALUE"
+          regex: "^\\s*'[^']+'\\s*$"
     options:
       generic_ellipsis_max_span: 0
     message: >
@@ -668,10 +672,8 @@ rules:
       - pattern-regex: '\b(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|glpat-[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|npm_[A-Za-z0-9]{36})\b'
     message: Hardcoded tokens are a security risk. They can be easily found by attackers and used to gain unauthorized access to the system.
     metadata:
-      cwe:
-        - "CWE-798: Use of Hard-coded Credentials"
       owasp:
-        - A02:2021 - Cryptographic Failures
+        - A3:2017 Sensitive Data Exposure
       description: Hardcoded tokens are a security risk.
       category: security
       technology:

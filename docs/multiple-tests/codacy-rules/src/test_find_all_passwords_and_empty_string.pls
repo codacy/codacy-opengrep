@@ -8,7 +8,7 @@ CREATE OR REPLACE PACKAGE find_passwords AS
   password3 VARCHAR2(100) := 'UserPass789';
   API_KEY VARCHAR2(100) := 'newAPI_KEY43432';
   API_SECRET VARCHAR2(100) := 'newAPI_SECRET43432';
-
+  password4 VARCHAR2(100) := get_password();
   -- Procedure to output passwords
   PROCEDURE output_passwords;
 END find_passwords;
